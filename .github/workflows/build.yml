@@ -1,3 +1,4 @@
+
 name: Build AutoTotem
 
 on:
@@ -16,14 +17,19 @@ jobs:
           distribution: temurin
           java-version: '21'
 
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
       - name: Extract project
         run: unzip -q autototem_github_ready.zip -d project
 
-      - name: Build mod
-        run: gradle build
+      - name: Build JAR
         working-directory: project
+        run: gradle build
 
       - uses: actions/upload-artifact@v4
         with:
           name: AutoTotem-JAR
           path: project/build/libs/*.jar
+concurrency: 
